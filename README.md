@@ -1,5 +1,19 @@
 # AI-First CRM - Healthcare Professional (HCP) Interaction Management
 
+# AI-First CRM for Healthcare Professionals (HCP)
+
+<p align="center">
+  <a href="https://aifirstcrmhcp.netlify.app/" target="_blank">
+    <img src="https://img.shields.io/badge/%20Live%20Demo-Visit%20Application-blue?style=for-the-badge" />
+  </a>
+</p>
+
+---
+
+An AI-powered Customer Relationship Management (CRM) platform designed for Healthcare Professional (HCP) interactions. The application leverages Large Language Models (LLMs) to streamline interaction logging, generate intelligent follow-up suggestions, provide actionable insights, recommend relevant pharmaceutical products, and manage interaction records through an intuitive dashboard.
+
+---
+
 An AI-powered Customer Relationship Management (CRM) application designed to help pharmaceutical sales representatives efficiently log, manage, and analyze Healthcare Professional (HCP) interactions. The application combines a modern React frontend with a FastAPI backend and integrates Large Language Models (LLMs) to automate interaction analysis and provide intelligent recommendations.
 
 ---

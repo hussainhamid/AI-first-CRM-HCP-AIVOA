@@ -95,26 +95,6 @@ Based on the discussion with the healthcare professional, the AI recommends rele
 
 ---
 
-# Project Architecture
-
-```text
-React Frontend
-        │
-        │ REST API
-        ▼
-FastAPI Backend
-        │
-        ├──────────────► LangGraph Agent
-        │                       │
-        │                       ▼
-        │                 Groq Large Language Model
-        │
-        ▼
-PostgreSQL Database
-```
-
----
-
 # AI Workflow
 
 1. User enters a conversation describing an HCP interaction.
@@ -131,48 +111,101 @@ PostgreSQL Database
 
 ---
 
-# Backend Structure
+# Project Structure
 
 ```text
-app/
+AI-first-CRM-HCP-AIVOA/
 │
-├── agents/
-│   ├── crm_agent.py
-│   ├── graph.py
-│   ├── nodes.py
-│   ├── state.py
-│   ├── tools.py
-│   └── llm.py
+├── app/
+│   ├── agents/
+│   │   ├── crm_agent.py
+│   │   ├── graph.py
+│   │   ├── llm.py
+│   │   ├── nodes.py
+│   │   ├── state.py
+│   │   └── tools.py
+│   │
+│   ├── api/
+│   │   └── v1/
+│   │       ├── router.py
+│   │       └── routes/
+│   │           └── ai.py
+│   │
+│   ├── database/
+│   │
+│   ├── models/
+│   │
+│   ├── services/
+│   │
+│   └── main.py
 │
-├── api/
-│   └── v1/
-│       └── routes/
+├── alembic/
+│   ├── versions/
+│   └── env.py
 │
-├── database/
+├── frontend/
+│   ├── src/
+│   │   ├── api/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   │
+│   ├── public/
+│   ├── package.json
+│   └── vite.config.js
 │
-├── models/
-│
-├── services/
-│
-└── main.py
+├── requirements.txt
+├── alembic.ini
+├── package.json
+└── README.md
 ```
 
 ---
 
-# Frontend Structure
+# Application Architecture
 
-```text
-src/
-│
-├── api/
-├── components/
-├── pages/
-├── assets/
-├── App.jsx
-└── main.jsx
+```
+                           User
+                            │
+                            ▼
+                    React + Vite Frontend
+                            │
+                     Axios REST Requests
+                            │
+                            ▼
+                     FastAPI REST API
+                            │
+             ┌──────────────┴──────────────┐
+             │                             │
+             ▼                             ▼
+      LangGraph AI Agent            PostgreSQL Database
+             │                             ▲
+             ▼                             │
+      Groq Large Language Model ───────────┘
 ```
 
 ---
+
+# Backend Responsibilities
+
+- Handles all REST API endpoints.
+- Stores and retrieves interaction data from PostgreSQL.
+- Invokes LangGraph workflows for AI-powered operations.
+- Integrates with Groq LLM for natural language understanding.
+- Performs validation, database transactions, and business logic through service layers.
+
+---
+
+# Frontend Responsibilities
+
+- Provides a modern, responsive dashboard for CRM users.
+- Displays interaction statistics and history.
+- Allows users to log interactions using natural language.
+- Supports AI-assisted interaction editing.
+- Displays AI-generated insights, follow-up suggestions, and product recommendations.
+- Communicates with the backend using Axios over REST APIs.
 
 # AI Tools Implemented
 

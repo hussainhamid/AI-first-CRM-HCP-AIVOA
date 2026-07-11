@@ -1,6 +1,7 @@
 from sqlalchemy.orm import Session
 
 from app.models.interaction import Interaction
+from sqlalchemy import desc
 
 
 def save_interaction(db: Session, data: dict):
@@ -44,8 +45,11 @@ def get_interaction(db: Session, interaction_id: int):
 
 
 def get_all_interactions(db: Session):
-
-    return db.query(Interaction).all()
+    return (
+        db.query(Interaction)
+        .order_by(desc(Interaction.created_at))
+        .all()
+    )
 
 
 def update_interaction(

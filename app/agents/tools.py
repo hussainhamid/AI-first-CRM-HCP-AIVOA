@@ -130,14 +130,25 @@ def recommend_product(interaction_summary: str):
     """
 
     prompt = f"""
-You are an AI assistant helping pharmaceutical sales representatives.
+You are a pharmaceutical recommendation engine.
 
-Recommend one or more relevant products based on this interaction.
+Return ONLY valid JSON.
 
-Return ONLY JSON.
+Do not explain.
+Do not think step by step.
+Do not include markdown.
+
+Schema:
 
 {{
-    "recommended_products":[]
+  "recommended_products":[
+    {{
+      "product_name":"",
+      "description":"",
+      "dosage_form":"",
+      "key_benefits":[]
+    }}
+  ]
 }}
 
 Interaction:
@@ -146,7 +157,7 @@ Interaction:
 """
 
     response = llm.invoke(prompt)
-
+    
     content = response.content.strip()
 
     if content.startswith("```json"):
@@ -158,8 +169,13 @@ Interaction:
     if content.endswith("```"):
         content = content[:-3]
         
-    print("LLM RESPONSE:")
-    print(content)
+    response = llm.invoke(prompt)
+
+    if not content:
+        return {
+            "recommended_products": [],
+            "error": "Model returned an empty response."
+        }
 
     return json.loads(content)
 

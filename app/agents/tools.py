@@ -157,6 +157,9 @@ Interaction:
 
     if content.endswith("```"):
         content = content[:-3]
+        
+    print("LLM RESPONSE:")
+    print(content)
 
     return json.loads(content)
 
